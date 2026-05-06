@@ -323,7 +323,7 @@ pre {
   display: flex; align-items: center; padding: 0 32px; height: 48px;
   gap: 4px;
 }
-.nav-brand { font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--white); text-transform: uppercase; letter-spacing: 0.05em; margin-right: 24px; white-space: nowrap; }
+.nav-brand { font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--white); text-transform: uppercase; letter-spacing: 0.05em; margin-right: 24px; white-space: nowrap; text-decoration: none; cursor: pointer; }
 .nav-links { display: flex; gap: 2px; flex-wrap: wrap; }
 .nav-link {
   font-family: var(--font-mono); font-size: 10px; color: var(--gray);
@@ -499,13 +499,124 @@ pre {
   color: var(--gray);
   margin-top: 8px;
 }
+
+/* ── MOBILE RESPONSIVE ──────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  /* Tokens */
+  :root {
+    --margin: 16px;
+    --page-w: 100%;
+  }
+
+  /* Layout */
+  .wrap { padding: 0 16px; }
+  .page { padding: 40px 0; }
+
+  /* Sticky Nav */
+  .sticky-nav {
+    padding: 0 12px;
+    height: auto;
+    min-height: 48px;
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .nav-brand { font-size: 14px; margin-right: 8px; }
+  .nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    gap: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-link { font-size: 9px; padding: 4px 8px; white-space: nowrap; }
+  .nav-right { margin-left: auto; }
+  .btn-print { font-size: 9px; padding: 4px 10px; }
+  .main-content { margin-top: 72px; }
+
+  /* Cover */
+  .cover h1 { font-size: clamp(44px, 12vw, 72px); }
+  .cover-sub { font-size: 15px; }
+  .cover-grid { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 28px; }
+  .cover-card { padding: 12px; }
+  .cover-card .val { font-size: 11px; }
+  .toc { grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 28px; }
+
+  /* Section header */
+  .sec-header { padding: 14px 16px; gap: 12px; }
+  .sec-num { font-size: 36px; min-width: 44px; }
+  .sec-title { font-size: 20px; }
+
+  /* Grids → single column */
+  .grid-2,
+  .grid-3,
+  .grid-5,
+  .pillar-grid,
+  .do-dont,
+  .logo-grid,
+  .pattern-grid,
+  .banner-grid { grid-template-columns: 1fr !important; }
+
+  /* Swatch grid → 2 col on mobile */
+  .swatch-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Logo showcase → 2 col on mobile */
+  .logo-showcase { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+  /* Type specimen → stack vertically */
+  .type-specimen { grid-template-columns: 1fr; }
+  .type-meta { padding: 12px; }
+  .type-sample { padding: 14px 16px; overflow-x: auto; }
+
+  /* Tables → horizontal scroll */
+  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Business card grid in section 08 */
+  .grid-2[style] { grid-template-columns: 1fr !important; }
+
+  /* Mockup grid — already uses auto-fit minmax but cap it */
+  .mockup-grid { grid-template-columns: 1fr; }
+
+  /* Images */
+  .img-asset,
+  .mockup-card img,
+  .banner-item img,
+  .pattern-item img,
+  .logo-variant img { max-width: 100%; height: auto; }
+
+  /* Business card mockup */
+  img[style*="max-width:400px"] { max-width: 100% !important; }
+
+  /* Pre / code blocks */
+  pre { font-size: 10px; }
+
+  /* Headings */
+  h2 { font-size: 18px; }
+
+  /* Gradient demos */
+  .grad-demo { font-size: 10px; padding: 0 10px; }
+
+  /* Cover card grid → single column on very small screens */
+  @media (max-width: 400px) {
+    .cover-grid { grid-template-columns: 1fr; }
+    .toc { grid-template-columns: 1fr; }
+    .swatch-grid { grid-template-columns: repeat(2, 1fr); }
+    .logo-showcase { grid-template-columns: 1fr; }
+  }
+}
 </style>
 </head>
 <body>
 
 <!-- ── STICKY NAV ──────────────────────────────────────────────── -->
 <nav class="sticky-nav no-print">
-  <span class="nav-brand">DevsCrest</span>
+  <a href="#" class="nav-brand">DevsCrest</a>
   <div class="nav-links">
     <a class="nav-link" href="#brand-core">01 Brand</a>
     <a class="nav-link" href="#color">02 Color</a>
